@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#101b2d">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="apple-touch-icon" href="./icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="INSIGHT">
+<title>INSIGHT | Insurance Navigator</title>
+<style>
+:root{--navy:#101b2d;--navy2:#172943;--blue:#3267d6;--pale:#eef3fb;--ink:#172235;--muted:#6b7789;--line:#e3e8f0;--bg:#f5f7fb;--white:#fff;--green:#16845b;--red:#c34b4b}
+*{box-sizing:border-box}body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans JP",sans-serif;background:var(--bg);color:var(--ink)}
+.app{min-height:100vh;display:grid;grid-template-columns:245px 1fr}.side{background:var(--navy);color:#fff;padding:26px 16px;display:flex;flex-direction:column;gap:24px}.brand{padding:0 12px}.brand b{font-size:22px;letter-spacing:2px}.brand small{display:block;color:#9eb0ca;margin-top:5px;font-size:11px;letter-spacing:1.2px}.nav{display:grid;gap:7px}.nav button{background:transparent;border:0;color:#c5d0df;text-align:left;padding:12px 14px;border-radius:10px;font-size:14px;cursor:pointer}.nav button.active,.nav button:hover{background:#263b5a;color:#fff}.sidefoot{margin-top:auto;color:#91a2ba;font-size:11px;line-height:1.7;padding:0 12px}
+main{min-width:0}.top{height:72px;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 34px}.top strong{font-size:14px}.top span{font-size:12px;color:var(--muted)}.content{padding:30px 34px;max-width:1300px;margin:auto}.pagehead{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;margin-bottom:24px}.pagehead h1{font-size:25px;margin:0 0 6px}.pagehead p{margin:0;color:var(--muted);font-size:13px}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}.card{background:#fff;border:1px solid var(--line);border-radius:15px;padding:20px;box-shadow:0 2px 8px #182b4708}.stat small{color:var(--muted);font-size:12px}.stat strong{display:block;font-size:27px;margin-top:10px}.stat em{font-style:normal;color:var(--blue);font-size:11px}
+.section{margin-top:22px}.section h2{font-size:16px;margin:0 0 13px}.panel{background:#fff;border:1px solid var(--line);border-radius:15px;padding:20px}
+.btn{border:0;border-radius:9px;background:var(--blue);color:#fff;padding:10px 15px;font-size:13px;font-weight:600;cursor:pointer}.btn.secondary{background:#edf2fa;color:#25436e}.btn.danger{background:#fff0f0;color:var(--red)}.btn.small{padding:7px 10px;font-size:12px}.toolbar{display:flex;gap:9px;flex-wrap:wrap;align-items:center}
+table{width:100%;border-collapse:collapse;font-size:13px}th{text-align:left;color:var(--muted);font-weight:600;background:#f8fafd}th,td{padding:12px 10px;border-bottom:1px solid var(--line)}tr:last-child td{border-bottom:0}.empty{color:var(--muted);padding:28px;text-align:center;font-size:13px}
+input,select,textarea{width:100%;border:1px solid #d9e0eb;border-radius:8px;padding:10px 11px;font:inherit;font-size:13px;background:#fff;color:var(--ink)}label{display:block;font-size:12px;font-weight:600;color:#536176;margin-bottom:6px}.field{display:grid;gap:6px;margin-bottom:14px}.formgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 14px}.wide{grid-column:1/-1}
+.tabs{display:flex;gap:7px;margin-bottom:16px}.tabs button{border:1px solid var(--line);background:#fff;border-radius:8px;padding:9px 13px;font-size:12px;cursor:pointer}.tabs button.active{background:var(--navy2);color:#fff;border-color:var(--navy2)}
+.toolgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.toolcard{cursor:pointer;transition:.15s}.toolcard:hover{transform:translateY(-2px);border-color:#aabfe8}.toolcard .symbol{width:38px;height:38px;background:var(--pale);border-radius:10px;display:grid;place-items:center;color:var(--blue);font-weight:700;margin-bottom:14px}.toolcard h3{font-size:14px;margin:0 0 7px}.toolcard p{font-size:12px;color:var(--muted);line-height:1.6;margin:0}
+.result{padding:14px;border-radius:10px;background:#f0f5ff;margin-top:12px;font-size:13px;line-height:1.7}.result strong{font-size:20px;color:#214eaa}.muted{color:var(--muted)}.pill{display:inline-block;padding:4px 8px;border-radius:30px;background:#edf2fa;color:#456187;font-size:11px}
+.modalback{position:fixed;inset:0;background:#101b2d77;display:none;align-items:center;justify-content:center;padding:18px;z-index:5}.modalback.show{display:flex}.modal{background:#fff;width:min(650px,100%);max-height:90vh;overflow:auto;border-radius:16px;padding:24px}.modalhead{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}.modalhead h2{margin:0;font-size:18px}.close{border:0;background:#eef2f7;border-radius:8px;padding:7px 10px;cursor:pointer}
+.notice{font-size:11px;color:#7a8798;line-height:1.7;margin-top:12px}.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}.hide{display:none!important}
+@media(max-width:900px){.app{grid-template-columns:1fr}.side{padding:12px 14px;gap:10px}.brand{padding:4px 8px}.brand b{font-size:18px}.brand small{display:inline;margin-left:8px}.nav{display:flex;overflow:auto;gap:4px}.nav button{white-space:nowrap;padding:9px 11px;font-size:12px}.sidefoot{display:none}.top{height:54px;padding:0 18px}.content{padding:22px 17px}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.toolgrid{grid-template-columns:1fr}.pagehead h1{font-size:21px}}
+@media(max-width:560px){.grid{gap:9px}.card{padding:15px}.stat strong{font-size:22px}.formgrid,.two{grid-template-columns:1fr}.wide{grid-column:auto}table{min-width:620px}.tablewrap{overflow:auto}.pagehead{align-items:flex-start;flex-direction:column}.panel{padding:15px}}
+</style>
+</head>
+<body>
+<div class="app">
+<aside class="side">
+ <div class="brand"><b>INSIGHT</b><small>INSURANCE NAVIGATOR</small></div>
+ <nav class="nav">
+  <button class="active" data-page="dashboard">▦　ダッシュボード</button>
+  <button data-page="customers">♙　顧客管理</button>
+  <button data-page="policies">▤　契約管理</button>
+  <button data-page="compare">⇄　契約比較</button>
+  <button data-page="tools">⌘　制度計算ツール</button>
+ </nav>
+ <div class="sidefoot">PERSONAL WORKSPACE<br>データはこのブラウザ内に保存されます。</div>
+</aside>
+<main>
+ <header class="top"><strong id="topTitle">ダッシュボード</strong><span>INSIGHT / MVP 0.1</span></header>
+ <div class="content" id="view"></div>
+</main>
+</div>
+<div class="modalback" id="modalback"><div class="modal"><div class="modalhead"><h2 id="modalTitle">登録</h2><button class="close" onclick="closeModal()">閉じる ✕</button></div><div id="modalBody"></div></div></div>
+<script>
+const $=s=>document.querySelector(s), yen=n=>Number(n||0).toLocaleString('ja-JP')+'円';
+let db=JSON.parse(localStorage.getItem('insight_db')||'{"customers":[],"policies":[]}');
+function save(){localStorage.setItem('insight_db',JSON.stringify(db));}
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+const pages={dashboard:'ダッシュボード',customers:'顧客管理',policies:'契約管理',compare:'契約比較',tools:'制度計算ツール'};
+function go(p){document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===p));$('#topTitle').textContent=pages[p];({dashboard,customers,policies,compare,tools}[p])();}
+document.querySelectorAll('.nav button').forEach(b=>b.onclick=()=>go(b.dataset.page));
+function dashboard(){
+ const premiums=db.policies.reduce((s,p)=>s+Number(p.premium||0),0);
+ $('#view').innerHTML=`<div class="pagehead"><div><h1>おかえりなさい</h1><p>顧客・契約・提案状況をまとめて確認できます。</p></div><button class="btn" onclick="customerModal()">＋ 顧客を登録</button></div>
+ <div class="grid">
+ <div class="card stat"><small>登録顧客数</small><strong>${db.customers.length}</strong><em>個人・法人合計</em></div>
+ <div class="card stat"><small>管理契約数</small><strong>${db.policies.length}</strong><em>登録済み契約</em></div>
+ <div class="card stat"><small>月払保険料合計</small><strong style="font-size:22px">${yen(premiums)}</strong><em>登録契約ベース</em></div>
+ <div class="card stat"><small>顧客あたり契約数</small><strong>${db.customers.length?(db.policies.length/db.customers.length).toFixed(1):'—'}</strong><em>平均</em></div></div>
+ <div class="section"><h2>クイックアクセス</h2><div class="toolgrid">
+ <div class="card toolcard" onclick="go('customers')"><div class="symbol">♙</div><h3>顧客情報を管理</h3><p>個人・法人の顧客情報を登録、検索できます。</p></div>
+ <div class="card toolcard" onclick="go('policies')"><div class="symbol">▤</div><h3>保険契約を管理</h3><p>保険会社・商品・保障・保険料を一覧で確認。</p></div>
+ <div class="card toolcard" onclick="go('compare')"><div class="symbol">⇄</div><h3>契約内容を比較</h3><p>既契約と新提案の保障・保険料を並べて確認。</p></div></div></div>
+ <div class="section"><h2>最近登録した顧客</h2><div class="panel">${db.customers.length?`<div class="tablewrap"><table><thead><tr><th>顧客名</th><th>区分</th><th>電話番号</th><th>登録日</th></tr></thead><tbody>${db.customers.slice(-5).reverse().map(c=>`<tr><td>${esc(c.name)}</td><td>${esc(c.type)}</td><td>${esc(c.phone||'—')}</td><td>${esc(c.created)}</td></tr>`).join('')}</tbody></table></div>`:'<div class="empty">顧客はまだ登録されていません。</div>'}</div></div>`;
+}
+function customers(){
+ $('#view').innerHTML=`<div class="pagehead"><div><h1>顧客管理</h1><p>個人・法人のお客さま情報を管理します。</p></div><button class="btn" onclick="customerModal()">＋ 顧客を登録</button></div>
+ <div class="panel"><div class="toolbar" style="margin-bottom:14px"><input id="csearch" placeholder="顧客名・電話番号で検索" style="max-width:330px" oninput="filterCustomers()"><span class="pill">${db.customers.length} 件</span></div><div class="tablewrap" id="ctable"></div></div>`;
+ filterCustomers();
+}
+function filterCustomers(){let q=($('#csearch')?.value||'').toLowerCase();let arr=db.customers.filter(c=>(c.name+c.phone).toLowerCase().includes(q));$('#ctable').innerHTML=arr.length?`<table><thead><tr><th>顧客名</th><th>区分</th><th>電話番号</th><th>メール</th><th>操作</th></tr></thead><tbody>${arr.map(c=>`<tr><td><b>${esc(c.name)}</b></td><td>${esc(c.type)}</td><td>${esc(c.phone||'—')}</td><td>${esc(c.email||'—')}</td><td><button class="btn small secondary" onclick="policyModal('${c.id}')">契約追加</button> <button class="btn small danger" onclick="delCustomer('${c.id}')">削除</button></td></tr>`).join('')}</tbody></table>`:'<div class="empty">該当する顧客はいません。</div>';}
+function customerModal(){openModal('顧客登録',`<form onsubmit="addCustomer(event)"><div class="formgrid">
+<div class="field"><label>顧客区分 *</label><select name="type"><option>個人</option><option>法人</option></select></div>
+<div class="field"><label>顧客名・会社名 *</label><input name="name" required placeholder="例：山田 太郎 / 株式会社〇〇"></div>
+<div class="field"><label>電話番号</label><input name="phone"></div><div class="field"><label>メールアドレス</label><input name="email" type="email"></div>
+<div class="field"><label>生年月日 / 設立日</label><input name="birth" type="date"></div><div class="field"><label>職業 / 業種</label><input name="job"></div>
+<div class="field wide"><label>メモ</label><textarea name="memo" rows="3"></textarea></div></div><button class="btn">登録する</button></form>`);}
+function addCustomer(e){e.preventDefault();let f=new FormData(e.target),c=Object.fromEntries(f);c.id=crypto.randomUUID();c.created=new Date().toLocaleDateString('ja-JP');db.customers.push(c);save();closeModal();customers();}
+function delCustomer(id){if(!confirm('この顧客を削除しますか？関連する契約も削除されます。'))return;db.customers=db.customers.filter(c=>c.id!==id);db.policies=db.policies.filter(p=>p.customerId!==id);save();customers();}
+function policies(){
+ $('#view').innerHTML=`<div class="pagehead"><div><h1>契約管理</h1><p>顧客に紐づく個人・法人保険の契約情報を一覧化します。</p></div><button class="btn" onclick="policyModal()">＋ 契約を登録</button></div><div class="panel"><div class="toolbar" style="margin-bottom:14px"><input id="psearch" placeholder="顧客名・保険会社・商品名で検索" style="max-width:360px" oninput="filterPolicies()"></div><div class="tablewrap" id="ptable"></div></div>`;
+ filterPolicies();
+}
+function filterPolicies(){let q=($('#psearch')?.value||'').toLowerCase();let arr=db.policies.filter(p=>{let c=db.customers.find(x=>x.id===p.customerId);return ((c?.name||'')+p.company+p.product).toLowerCase().includes(q)});$('#ptable').innerHTML=arr.length?`<table><thead><tr><th>顧客</th><th>保険会社 / 商品</th><th>保険種類</th><th>月払保険料</th><th>死亡保障</th><th>操作</th></tr></thead><tbody>${arr.map(p=>{let c=db.customers.find(x=>x.id===p.customerId);return `<tr><td>${esc(c?.name||'顧客なし')}</td><td><b>${esc(p.company)}</b><br><span class="muted">${esc(p.product)}</span></td><td>${esc(p.kind)}</td><td>${yen(p.premium)}</td><td>${yen(p.death)}</td><td><button class="btn small danger" onclick="delPolicy('${p.id}')">削除</button></td></tr>`}).join('')}</tbody></table>`:'<div class="empty">契約はまだ登録されていません。</div>';}
+function policyModal(customerId=''){if(!db.customers.length){alert('先に顧客を登録してください。');customerModal();return;}openModal('保険契約登録',`<form onsubmit="addPolicy(event)"><div class="formgrid">
+<div class="field wide"><label>契約者 *</label><select name="customerId" required>${db.customers.map(c=>`<option value="${c.id}" ${c.id===customerId?'selected':''}>${esc(c.name)}（${esc(c.type)}）</option>`).join('')}</select></div>
+<div class="field"><label>保険会社 *</label><input name="company" required></div><div class="field"><label>商品名 *</label><input name="product" required></div>
+<div class="field"><label>保険種類</label><select name="kind"><option>死亡保険</option><option>医療保険</option><option>がん保険</option><option>就業不能保険</option><option>介護保険</option><option>年金保険</option><option>火災・自動車等</option><option>その他</option></select></div>
+<div class="field"><label>保険料（月額・円）</label><input name="premium" type="number" min="0" value="0"></div>
+<div class="field"><label>死亡保障額（円）</label><input name="death" type="number" min="0" value="0"></div><div class="field"><label>入院日額（円）</label><input name="hospital" type="number" min="0" value="0"></div>
+<div class="field"><label>契約日</label><input name="date" type="date"></div><div class="field"><label>保険期間</label><input name="term" placeholder="例：終身 / 65歳まで"></div>
+<div class="field wide"><label>保障内容・特記事項</label><textarea name="memo" rows="3"></textarea></div></div><button class="btn">登録する</button></form>`);}
+function addPolicy(e){e.preventDefault();let p=Object.fromEntries(new FormData(e.target));p.id=crypto.randomUUID();db.policies.push(p);save();closeModal();policies();}
+function delPolicy(id){if(!confirm('この契約を削除しますか？'))return;db.policies=db.policies.filter(p=>p.id!==id);save();policies();}
+function compare(){
+ let opts=db.policies.map(p=>{let c=db.customers.find(x=>x.id===p.customerId);return `<option value="${p.id}">${esc(c?.name||'')} / ${esc(p.company)} ${esc(p.product)}</option>`}).join('');
+ $('#view').innerHTML=`<div class="pagehead"><div><h1>契約比較</h1><p>既契約と新提案の保障内容・保険料を並べて確認します。</p></div></div>
+ <div class="panel"><div class="two"><div class="field"><label>比較する契約</label><select id="cmpA">${opts}</select></div><div class="field"><label>比較する契約（新提案など）</label><select id="cmpB">${opts}</select></div></div><button class="btn" onclick="runCompare()">比較する</button><div id="cmpResult"></div>${db.policies.length<2?'<p class="notice">比較には契約情報が2件以上必要です。契約管理から登録してください。</p>':''}</div>`;
+}
+function runCompare(){let a=db.policies.find(p=>p.id===$('#cmpA').value),b=db.policies.find(p=>p.id===$('#cmpB').value);if(!a||!b)return;let rows=[['保険会社',a.company,b.company],['商品名',a.product,b.product],['保険種類',a.kind,b.kind],['月払保険料',yen(a.premium),yen(b.premium)],['死亡保障',yen(a.death),yen(b.death)],['入院日額',yen(a.hospital),yen(b.hospital)],['契約日',a.date||'—',b.date||'—'],['保険期間',a.term||'—',b.term||'—'],['特記事項',a.memo||'—',b.memo||'—']];$('#cmpResult').innerHTML=`<div class="section tablewrap"><table><thead><tr><th>比較項目</th><th>契約 A</th><th>契約 B</th></tr></thead><tbody>${rows.map(r=>`<tr><th>${esc(r[0])}</th><td>${esc(r[1])}</td><td>${esc(r[2])}</td></tr>`).join('')}</tbody></table></div><p class="notice">この比較は登録された項目の単純比較です。保障範囲、免責、支払条件、解約返戻金、告知・引受条件などは別途確認してください。乗換判断を自動で推奨するものではありません。</p>`;}
+function tools(){
+ $('#view').innerHTML=`<div class="pagehead"><div><h1>制度計算ツール</h1><p>面談時の説明補助に使う試算ツールです。正式な案内前に最新の公的資料で確認してください。</p></div></div>
+ <div class="toolgrid">
+ <div class="card toolcard" onclick="calcOpen('deduct')"><div class="symbol">￥</div><h3>生命保険料控除</h3><p>年間払込保険料から所得税・住民税の控除額を概算します。</p></div>
+ <div class="card toolcard" onclick="calcOpen('medical')"><div class="symbol">＋</div><h3>高額療養費</h3><p>年齢・所得区分を選択して自己負担上限の目安を確認。</p></div>
+ <div class="card toolcard" onclick="calcOpen('survivor')"><div class="symbol">⌂</div><h3>遺族年金・必要保障額</h3><p>家族構成・収入等を整理するためのヒアリング補助。</p></div>
+ </div><div id="calcArea" class="section"></div>
+ <p class="notice">制度は法改正・年度・加入制度・個別条件により変わります。この初期版の試算は簡易モデルであり、給付額や税額の確定計算・顧客への断定的説明には使用しないでください。</p>`;
+}
+function calcOpen(type){let area=$('#calcArea');if(type==='deduct'){area.innerHTML=`<div class="panel"><h2>生命保険料控除（新契約の簡易試算）</h2><div class="formgrid"><div class="field"><label>一般生命保険料（年間・円）</label><input id="d1" type="number" value="80000"></div><div class="field"><label>介護医療保険料（年間・円）</label><input id="d2" type="number" value="50000"></div><div class="field"><label>個人年金保険料（年間・円）</label><input id="d3" type="number" value="60000"></div></div><button class="btn" onclick="deductCalc()">控除額を試算</button><div id="dres"></div><p class="notice">新契約（2012年1月1日以後）の所得税控除式を使用。旧契約との併用、住民税、契約区分・適用条件は別途確認が必要です。</p></div>`}
+ if(type==='medical'){area.innerHTML=`<div class="panel"><h2>高額療養費（概算）</h2><div class="formgrid"><div class="field"><label>年齢区分</label><select id="mage"><option value="under70">69歳以下</option><option value="over70">70歳以上</option></select></div><div class="field"><label>所得区分（69歳以下の目安）</label><select id="mbracket"><option value="a">年収約1,160万円以上</option><option value="b">年収約770万〜約1,160万円</option><option value="c" selected>年収約370万〜約770万円</option><option value="d">年収約370万円以下</option><option value="e">住民税非課税</option></select></div><div class="field"><label>医療費総額（10割・円）</label><input id="mcost" type="number" value="1000000"></div></div><button class="btn" onclick="medicalCalc()">上限目安を試算</button><div id="mres"></div><p class="notice">標準報酬月額・住民税課税状況・世帯合算・多数回該当等で異なります。70歳以上はこの初期版では簡易表示です。</p></div>`}
+ if(type==='survivor'){area.innerHTML=`<div class="panel"><h2>遺族年金ヒアリング・必要保障額メモ</h2><div class="formgrid"><div class="field"><label>家族構成</label><select id="sfam"><option>配偶者のみ</option><option>配偶者＋子1人</option><option>配偶者＋子2人</option><option>配偶者＋子3人以上</option><option>子どものみ</option></select></div><div class="field"><label>亡くなった方の働き方</label><select id="swork"><option>会社員・公務員</option><option>自営業・フリーランス</option><option>その他・不明</option></select></div><div class="field"><label>現在の世帯月間生活費（円）</label><input id="slife" type="number" value="300000"></div><div class="field"><label>遺族の月間収入見込み（円）</label><input id="sincome" type="number" value="100000"></div><div class="field"><label>必要保障を考える期間（月）</label><input id="smonths" type="number" value="180"></div></div><button class="btn" onclick="survivorCalc()">不足額を試算</button><div id="sres"></div><p class="notice">遺族基礎年金・遺族厚生年金の受給可否や金額は加入歴、納付要件、子の年齢、報酬記録等で変わります。この画面は公的年金額を算出せず、生活費と収入の差を整理するものです。</p></div>`}
+}
+function deductCalc(){let vals=[1,2,3].map(i=>Math.max(0,Number($('#d'+i).value||0)));let calc=p=>p<=20000?p:p<=40000?p*.5+10000:p<=80000?p*.25+20000:40000;let sum=vals.reduce((s,v)=>s+calc(v),0);$('#dres').innerHTML=`<div class="result">所得税の控除額（3区分合計・上限適用前）<br><strong>${yen(Math.min(sum,120000))}</strong><br>※各区分の上限は4万円、合計上限は12万円です。</div>`;}
+function medicalCalc(){let age=$('#mage').value,b=$('#mbracket').value,cost=Math.max(0,Number($('#mcost').value||0)),cap;if(age==='over70'){cap='年齢・所得に応じた別の上限額';$('#mres').innerHTML=`<div class="result">70歳以上の方は所得区分と外来・世帯単位で上限が異なるため、この簡易版では金額を確定表示しません。<br><strong>${cap}</strong></div>`;return;}let formula={a:x=>252600+Math.max(0,x-842000)*.01,b:x=>167400+Math.max(0,x-558000)*.01,c:x=>80100+Math.max(0,x-267000)*.01,d:x=>57600,e:x=>35400}[b];let capVal=formula(cost*.3);$('#mres').innerHTML=`<div class="result">自己負担上限額の概算（月額）<br><strong>${yen(Math.min(cost*.3,capVal))}</strong><br>医療費総額：${yen(cost)} / 3割負担額：${yen(cost*.3)}<br>※食事代・差額ベッド代等の保険外費用は含みません。</div>`;}
+function survivorCalc(){let life=Number($('#slife').value||0),inc=Number($('#sincome').value||0),m=Number($('#smonths').value||0),gap=Math.max(0,life-inc);$('#sres').innerHTML=`<div class="result">入力条件上の月間不足額<br><strong>${yen(gap)}</strong><br>指定期間 ${m}か月の単純合計：<strong>${yen(gap*m)}</strong><br>※公的遺族年金・死亡退職金・貯蓄・教育費変動・物価上昇・税金等を反映していません。</div>`;}
+function openModal(title,body){$('#modalTitle').textContent=title;$('#modalBody').innerHTML=body;$('#modalback').classList.add('show');}
+function closeModal(){$('#modalback').classList.remove('show');}
+$('#modalback').addEventListener('click',e=>{if(e.target.id==='modalback')closeModal()});
+dashboard();
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js').catch(err => console.warn('PWA offline cache unavailable', err)));
+}
+</script>
+</body></html>
